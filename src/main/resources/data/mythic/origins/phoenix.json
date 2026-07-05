@@ -1,0 +1,17 @@
+{
+    "name": "Phoenix",
+    "description": "A legendary firebird that rises from its own ashes. Masters of fire and flight, but vulnerable to water which can extinguish their eternal flame.\n\nModified by Submerg.",
+    "powers": [
+        "mythic:fire_immunity",
+        "mythic:phoenix_flight",
+        "mythic:flame_burst",
+        "mythic:rebirth",
+        "mythic:solar_strength",
+        "mythic:phoenix_weakness"
+    ],
+    "icon": {
+        "item": "minecraft:fire_charge"
+    },
+    "impact": 3,
+    "order": 1
+}

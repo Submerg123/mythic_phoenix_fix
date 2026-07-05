@@ -1,0 +1,217 @@
+{
+    "type": "origins:multiple",
+    "badges": [
+        {
+            "type": "origins:tooltip",
+            "sprite": "minecraft:textures/mob_effect/water_breathing.png",
+            "text": [
+                {
+                    "text": "You take ",
+                    "color": "#cacaca"
+                },
+                {
+                    "text": "2 damage",
+                    "color": "#ff5555"
+                },
+                {
+                    "text": " every ",
+                    "color": "#cacaca"
+                },
+                {
+                    "text": "0.5 seconds",
+                    "color": "#ff5555"
+                },
+                {
+                    "text": " in water or rain.",
+                    "color": "#cacaca"
+                }
+            ]
+        },
+        {
+            "type": "origins:tooltip",
+            "sprite": "minecraft:textures/block/powder_snow.png",
+            "text": [
+                {
+                    "text": "You take ",
+                    "color": "#cacaca"
+                },
+                {
+                    "text": "1 damage",
+                    "color": "#ff5555"
+                },
+                {
+                    "text": " per second in powder snow.",
+                    "color": "#cacaca"
+                }
+            ]
+        },
+        {
+            "type": "origins:tooltip",
+            "sprite": "minecraft:textures/mob_effect/slowness.png",
+            "text": [
+                {
+                    "text": "Drowning and freezing damage is ",
+                    "color": "#cacaca"
+                },
+                {
+                    "text": "doubled",
+                    "color": "#ff5555"
+                },
+                {
+                    "text": ".",
+                    "color": "#cacaca"
+                }
+            ]
+        }
+    ],
+    "water_damage": {
+        "type": "origins:damage_over_time",
+        "interval": 10,
+        "onset_delay": 1,
+        "damage": 2,
+        "damage_easy": 1,
+        "damage_type": "origins:hurt_by_water",
+        "protection_enchantment": "origins:water_protection",
+        "protection_effectiveness": 0.5,
+        "condition": {
+            "type": "origins:and",
+            "conditions": [
+                {
+                    "type": "origins:or",
+                    "conditions": [
+                        {
+                            "type": "origins:fluid_height",
+                            "fluid": "minecraft:water",
+                            "comparison": ">",
+                            "compare_to": 0.0
+                        },
+                        {
+                            "type": "origins:in_rain"
+                        }
+                    ]
+                },
+                {
+                    "type": "origins:and",
+                    "inverted": true,
+                    "conditions": [
+                        {
+                            "type": "origins:equipped_item",
+                            "equipment_slot": "head",
+                            "item_condition": {
+                                "type": "origins:ingredient",
+                                "tag": "hybrid_aquatic:diving_armor"
+                            }
+                        },
+                        {
+                            "type": "origins:equipped_item",
+                            "equipment_slot": "chest",
+                            "item_condition": {
+                                "type": "origins:ingredient",
+                                "tag": "hybrid_aquatic:diving_armor"
+                            }
+                        },
+                        {
+                            "type": "origins:equipped_item",
+                            "equipment_slot": "legs",
+                            "item_condition": {
+                                "type": "origins:ingredient",
+                                "tag": "hybrid_aquatic:diving_armor"
+                            }
+                        },
+                        {
+                            "type": "origins:equipped_item",
+                            "equipment_slot": "feet",
+                            "item_condition": {
+                                "type": "origins:ingredient",
+                                "tag": "hybrid_aquatic:diving_armor"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "snow_vulnerability": {
+        "type": "origins:damage_over_time",
+        "interval": 20,
+        "onset_delay": 1,
+        "damage": 1,
+        "damage_easy": 0.5,
+        "damage_type": "minecraft:freeze",
+        "condition": {
+            "type": "origins:in_block",
+            "block": "minecraft:powder_snow"
+        }
+    },
+    "damage_amplifier": {
+        "type": "origins:modify_damage_taken",
+        "damage_condition": {
+            "type": "origins:or",
+            "conditions": [
+                {
+                    "type": "origins:name",
+                    "name": "drown"
+                },
+                {
+                    "type": "origins:name",
+                    "name": "freeze"
+                }
+            ]
+        },
+        "modifier": {
+            "operation": "multiply_total",
+            "value": 2
+        }
+    },
+    "flame_extinguish": {
+        "type": "origins:action_over_time",
+        "interval": 2,
+        "entity_action": {
+            "type": "origins:and",
+            "actions": [
+                {
+                    "type": "origins:apply_effect",
+                    "effect": {
+                        "effect": "minecraft:weakness",
+                        "duration": 100,
+                        "amplifier": 1
+                    }
+                },
+                {
+                    "type": "origins:execute_command",
+                    "command": "particle minecraft:large_smoke ~ ~1 ~ 0.2 0.4 0.2 0.05 3"
+                },
+                {
+                    "type": "origins:execute_command",
+                    "command": "particle minecraft:cloud ~ ~0.5 ~ 0.2 0.2 0.2 0.01 1"
+                },
+                {
+                    "type": "origins:play_sound",
+                    "sound": "block.fire.extinguish",
+                    "volume": 0.3,
+                    "pitch": 1.5
+                }
+            ]
+        },
+        "condition": {
+            "type": "origins:or",
+            "conditions": [
+                {
+                    "type": "origins:fluid_height",
+                    "fluid": "minecraft:water",
+                    "comparison": ">",
+                    "compare_to": 0
+                },
+                {
+                    "type": "origins:in_rain"
+                },
+                {
+                    "type": "origins:in_block",
+                    "block": "minecraft:powder_snow"
+                }
+            ]
+        }
+    },
+    "name": "Eternal Flame",
+    "description": "As a creature of pure flame, water and snow cause you intense pain and weakness. Your inner fire can be temporarily extinguished by these elements, weakening you significantly."
+}
